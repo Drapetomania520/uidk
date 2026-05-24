@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You 💗</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffd6e0, #ffe9f0, #fff3f3);
+    }
+
+    .card {
+      width: 90%;
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.5s ease;
+    }
+
+    .emoji {
+      font-size: 50px;
+      margin-bottom: 15px;
+    }
+
+    .text {
+      font-size: 22px;
+      color: #333;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      background: #ff6f91;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #ff4f7a;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 105, 135, 0.5);
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <div class="emoji" id="emoji">☁️💗</div>
+  <div class="text" id="text">I’m always here for you in every situation.</div>
+  <button onclick="nextPage()" id="btn">Next →</button>
+</div>
+
+<script>
+  const pages = [
+    {
+      emoji: "☁️💗",
+      text: "Hi Rae, am always here for you in every situation. ",
+      btn: "Next →"
+    },
+    {
+      emoji: "🌸✨",
+      text: "No matter what happens, I hope that you would open up to me. Even when times are hard, you can tell me. Even if you want to say 'I’ll tell you another time,' that’s okay too I would rather you saying you’re fine when you’re not.",
+      btn: "Next →"
+    },
+    {
+      emoji: "🧸💫",
+      text: "I appreciate that you’re more open to friends, and that’s why I always encourage you to let it out to me too. Seeing other people can help you talk things out, but when I don’t know anything and everything is kept bottled up, it makes me feel helpless and useless and I feel like I’m someone you can’t even share sorrow with.",
+      btn: "Next →"
+    },
+    {
+      emoji: "💌🌙",
+      text: "Don’t lie or hide from me. It really hurts seeing that you’re not doing fine and still hiding it from me nor even lie to me.",
+      btn: "That’s all, bye ❤️"
+    }
+  ];
+
+  let index = 0;
+
+  function nextPage() {
+    index++;
+    if (index >= pages.length) index = pages.length - 1;
+
+    document.getElementById("emoji").innerText = pages[index].emoji;
+    document.getElementById("text").innerText = pages[index].text;
+    document.getElementById("btn").innerText = pages[index].btn;
+
+    if (index === pages.length - 1) {
+      document.getElementById("btn").onclick = () => {
+        document.getElementById("text").innerText = "❤️ The End ❤️";
+        document.getElementById("emoji").innerText = "💖";
+        document.getElementById("btn").style.display = "none";
+      };
+    }
+  }
+
+  // floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }
+
+  setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
